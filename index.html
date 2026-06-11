@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Invitation</title>
+    <style>
+        :root {
+            --primary-pink: #ffb6c1;
+            --dark-pink: #ff69b4;
+            --accent-pink: #ff1493;
+            --bg-light: #fff0f5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            background-image: radial-gradient(var(--primary-pink) 1px, transparent 0);
+            background-size: 24px 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
+            text-align: center;
+            width: 350px;
+            min-height: 400px;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            border: 3px solid var(--primary-pink);
+        }
+
+        .card.active {
+            display: flex;
+        }
+
+        h2 {
+            color: var(--dark-pink);
+            margin-bottom: 20px;
+        }
+
+        .meme-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        button {
+            background-color: var(--dark-pink);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.1s, background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--accent-pink);
+            transform: scale(1.05);
+        }
+
+        #no-btn {
+            position: absolute;
+            background-color: #a0a0a0;
+            transition: all 0.2s ease;
+            z-index: 10;
+        }
+
+        .grid-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .grid-item {
+            background: var(--bg-light);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 30px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .grid-item:hover {
+            border-color: var(--dark-pink);
+            transform: scale(1.05);
+        }
+
+        input[type="date"], input[type="time"] {
+            padding: 10px;
+            border: 2px solid var(--primary-pink);
+            border-radius: 10px;
+            font-size: 16px;
+            color: #555;
+            outline: none;
+            margin-bottom: 15px;
+            width: 80%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card active" id="screen1">
+        <img class="meme-img" src="https://www.primevideo.com/detail/0NHIDX53E6CFR807EXDDWQGMRM" 
+        <h2>Will you go on a date with me celine? 🥺</h2>
+        <div class="btn-container" style="height: 50px;">
+            <button id="yes-btn" onclick="nextScreen(2)">Yes</button>
+            <button id="no-btn" onmouseover="moveNoButton()" onclick="moveNoButton()">No</button>
+        </div>
+    </div>
+
+    <div class="card" id="screen2">
+        <h2>When are you free? 🗓️</h2>
+        <label for="date-input">Pick a date:</label>
+        <input type="date" id="date-input">
+        
+        <label for="time-input">Pick a time:</label>
+        <input type="time" id="time-input" value="19:00">
+        
+        <button onclick="saveDateTime()">Next ✨</button>
+    </div>
+
+    <div class="card" id="screen3">
+        <h2>What are we feelin'? 🍕</h2>
+        <div class="grid-options">
+            <div class="grid-item" onclick="selectFood('🍔')">🍔</div>
+            <div class="grid-item" onclick="selectFood('🍣')">🍣</div>
+            <div class="grid-item" onclick="selectFood('🍝')">🍝</div>
+            <div class="grid-item" onclick="selectFood('🌮')">🌮</div>
+            <div class="grid-item" onclick="selectFood('🍕')">🍕</div>
+            <div class="grid-item" onclick="selectFood('🍦')">🍦</div>
+        </div>
+    </div>
+
+    <div class="card" id="screen4">
+        <h2>What's your vibe? 🗺️</h2>
+        <div class="grid-options">
+            <div class="grid-item" onclick="selectVibe('⛳')">⛳</div>
+            <div class="grid-item" onclick="selectVibe('🎬')">🎬</div>
+            <div class="grid-item" onclick="selectVibe('🎡')">🎡</div>
+            <div class="grid-item" onclick="selectVibe('☕')">☕</div>
+            <div class="grid-item" onclick="selectVibe('🎳')">🎳</div>
+            <div class="grid-item" onclick="selectVibe('🌅')">🌅</div>
+        </div>
+    </div>
+
+    <div class="card" id="screen5">
+        <img class="meme-img" src="https://via.placeholder.com/150" alt="Success character">
+        <h2>I got you girl. 💖</h2>
+        <p>Be ready! I'm coming to get you 🏎️</p>
+        <div style="font-size: 18px; line-height: 2; margin-top: 10px; color: #555;">
+            📍 <span id="summary-date"></span> at <span id="summary-time"></span><br>
+            <span id="summary-food"></span> + <span id="summary-vibe"></span>
+        </div>
+    </div>
+
+    <script>
+        // Data storage for choices
+        const dateData = {
+            date: '',
+            time: '',
+            food: '',
+            vibe: ''
+        };
+
+        // Screen navigation logic
+        function nextScreen(screenNum) {
+            document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
+            document.getElementById(`screen${screenNum}`).classList.add('active');
+        }
+
+        // Logic to run away from the mouse pointer
+        function moveNoButton() {
+            const noBtn = document.getElementById('no-btn');
+            // Calculate a random bound constraint to keep it within viewable screen space
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40) + 20;
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40) + 20;
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        }
+
+        function saveDateTime() {
+            const dateVal = document.getElementById('date-input').value;
+            const timeVal = document.getElementById('time-input').value;
+            
+            if(!dateVal) {
+                alert("Please select a date first!");
+                return;
+            }
+            
+            dateData.date = dateVal;
+            dateData.time = timeVal;
+            nextScreen(3);
+        }
+
+        function selectFood(foodEmoji) {
+            dateData.food = foodEmoji;
+            nextScreen(4);
+        }
+
+        function selectVibe(vibeEmoji) {
+            dateData.vibe = vibeEmoji;
+            showSummary();
+        }
+
+        function showSummary() {
+            document.getElementById('summary-date').innerText = dateData.date;
+            document.getElementById('summary-time').innerText = dateData.time;
+            document.getElementById('summary-food').innerText = dateData.food;
+            document.getElementById('summary-vibe').innerText = dateData.vibe;
+            nextScreen(5);
+        }
+    </script>
+</body>
+</html>
